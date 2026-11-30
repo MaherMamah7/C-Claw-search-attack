@@ -1,0 +1,13 @@
+C4  p=4503599627370551 B=7 X=958  N=40 instances (seeds 10007*i+5)
+  ...10/40 done
+  ...20/40 done
+  ...30/40 done
+  ...40/40 done
+
+  a FLINT inc (original)   solved   0/40   total   463.057s   mean  11.5764s/instance
+  b m=4+closed desc        solved   0/40   total     4.855s   mean   0.1214s/instance
+
+  speedup (total) 95.4x    speedup (mean) 95.4x
+  solved-status disagreements: 0
+  all chains verify in Sage: True
+=== END attack_P2 ===

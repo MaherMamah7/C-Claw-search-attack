@@ -1,0 +1,17 @@
+  [lz] p=246290604621823 s=3 LZ_K=18724 LAZY_OK=1 (terms needed for dV=32: 67)
+  test_rootmont: RESULT: ALL OK   CH_CALLS=12 TOR_CALLS=1
+=== list builds  P7  p=246290604621823 s=3  (special)
+    start j = (197639558184962, 99123251906531)
+    min of 5 runs per cell; single run for FLINT at (31,1661)
+
+-- (B,X)=(6,547) --
+config              all runs (s)                                  min       |L|  rootfinds  TOR_CALLS fb_deep fb_cret  vs cfg1  ident
+1  FLINT inc          2.516   2.563   3.354   2.531   2.377     2.377     22130       5390          0       0       0     1.0x    yes
+2  FLINT desc         1.682   1.689   1.676   2.022   1.706     1.676     22130       9794          0       0       0     1.4x    yes
+3b binary inc         0.344   0.343   0.336   0.347   0.344     0.336     22130       5390          0       0       0     7.1x    yes
+3  m=4 inc            0.168   0.168   0.168   0.175   0.204     0.168     22130       5390          0       0       0    14.2x    yes
+4  m=4 desc           0.169   0.195   0.170   0.171   0.169     0.169     22130       9794          0       0       0    14.1x    yes
+5  torus desc         0.117   0.117   0.117   0.114   0.112     0.112     22130       9794       9794       0       0    21.2x    yes
+6  torus+cf desc      0.027   0.027   0.026   0.028   0.027     0.026     22130       9794         37       0       0    90.2x    yes
+7  torus+cf inc       0.079   0.090   0.107   0.080   0.081     0.079     22130       5390       2522       1       0    30.0x    yes
+=== END list5atk_P7 ===

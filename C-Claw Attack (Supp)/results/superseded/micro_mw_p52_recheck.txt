@@ -1,0 +1,42 @@
+=== DIAGNOSTIC, not a paper table ===
+Re-measurement of p52 = 2^52+55 = 4503599627370551 (s=7) with the current
+binary, solely to identify which aggregation of the m=2 -> m=4 comparison
+produced the '1.31' figure quoted for p52.  The paper tables use P2g.
+3 runs, 128-j pool, lazy on, best-of-3 internally.
+
+[run 1]
+[pool] n=128 fingerprint=79621c80983c117b
+p=4503599627370551 (2^52.00) s=7  pool=128 supersingular j
+LAZY_OK=1 (LZ_K=511)   addition chain=on   default RM_MW=4   v2(p^2-1)=4
+
+l    deg    base CZ |      m=2      m=4      m=8     m=16     m=32   fastest
+5    6        81.63 |    58.56    45.34    53.69    71.04      n/a   m=4
+7    8       118.58 |    94.20    81.46    95.45   105.92      n/a   m=4
+11   12      234.00 |   187.50   145.29   155.58   187.38      n/a   m=4
+13   14      281.73 |   241.51   182.53   190.61   223.46      n/a   m=4
+19   20      500.11 |   448.61   336.43   354.67   405.37      n/a   m=4
+31   32     1088.54 |  1026.93   783.62   686.52   858.10      n/a   m=8
+[run 2]
+[pool] n=128 fingerprint=79621c80983c117b
+p=4503599627370551 (2^52.00) s=7  pool=128 supersingular j
+LAZY_OK=1 (LZ_K=511)   addition chain=on   default RM_MW=4   v2(p^2-1)=4
+
+l    deg    base CZ |      m=2      m=4      m=8     m=16     m=32   fastest
+5    6        84.50 |    55.41    45.60    52.03    70.11      n/a   m=4
+7    8       123.35 |    91.60    72.59    74.52    97.46      n/a   m=4
+11   12      213.98 |   173.50   147.49   141.23   171.60      n/a   m=8
+13   14      286.50 |   248.33   181.72   186.54   220.74      n/a   m=4
+19   20      514.55 |   446.46   335.30   338.21   390.74      n/a   m=4
+31   32     1066.27 |  1002.91   684.87   676.54   793.61      n/a   m=8
+[run 3]
+[pool] n=128 fingerprint=79621c80983c117b
+p=4503599627370551 (2^52.00) s=7  pool=128 supersingular j
+LAZY_OK=1 (LZ_K=511)   addition chain=on   default RM_MW=4   v2(p^2-1)=4
+
+l    deg    base CZ |      m=2      m=4      m=8     m=16     m=32   fastest
+5    6        72.38 |    54.30    43.24    48.03    65.44      n/a   m=4
+7    8       114.64 |    87.33    69.25    73.15    94.29      n/a   m=4
+11   12      210.14 |   174.11   137.76   138.26   167.33      n/a   m=4
+13   14      276.63 |   231.58   173.26   185.13   217.69      n/a   m=4
+19   20      497.28 |   418.26   314.07   343.36   399.53      n/a   m=4
+31   32     1081.24 |  1027.27   765.15   793.64   964.95      n/a   m=4
