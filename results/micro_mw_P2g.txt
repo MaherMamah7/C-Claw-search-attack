@@ -1,0 +1,206 @@
+=== Table 2 micro-benchmarks: m-way character splitting, prime P2g ===
+
+machine      arm64 Darwin 25.2.0, 8 cpus
+compiler     Apple clang version 21.0.0 (clang-2100.1.1.101)
+flint        3.6.0
+binary       bench_mw, built 2026-11-04 18:38:24
+harness      bench_mw p s ja jb   (specialization hoisted out of the
+             timed loop; root sets verified against roots_mont_auto)
+pool         128 supersingular j-invariants per degree
+degrees      l = 5,7,11,13,19,31  (deg Phi_l in U = l+1 = 6,8,12,14,20,32)
+repetitions  3 process runs, each internally best-of-3; take the minimum
+lazy         on (default) for the timing tables; a CLAW_LAZY=0 gs row below
+baseline     'base CZ' = roots_mont = binary character splitting, i.e.
+             classical Cantor-Zassenhaus (this is exactly m=2 without
+             the m-way machinery)
+
+prime        P2g = 4503599627370323  (2^51.00, popcount 48 of 52 bits)
+non-square   s = 2
+p mod 4      3        p mod 3 = 2
+v2(p-1)      1
+v2(p+1)      2
+v2(q-1)      3   ->  largest usable split width m = 8
+v3(q-1)      1   ->  one cube root per cubic (no 3-Sylow correction)
+
+NOTE  P2g admits m <= 8 only.  m=16 and m=32 do not divide q-1 and are
+      reported as n/a by the harness.  The old p52 had v2(q-1)=4 and so
+      allowed m up to 16; the widest comparison available on P2g is
+      m=4 against m=8.
+
+--- bench_mw, m = 2,4,8,16,32, default configuration, 3 runs ---
+[run 1]
+[pool] n=128 fingerprint=5e21c5bcca1dbfb9
+p=4503599627370323 (2^51.00) s=2  pool=128 supersingular j
+LAZY_OK=1 (LZ_K=1365)   addition chain=on   default RM_MW=4   v2(p^2-1)=3
+
+l    deg    base CZ |      m=2      m=4      m=8     m=16     m=32   fastest
+5    6        96.81 |    69.31    52.47    55.25      n/a      n/a   m=4
+7    8       152.67 |   113.60    84.78    84.74      n/a      n/a   m=8
+11   12      286.12 |   234.95   169.57   165.42      n/a      n/a   m=8
+13   14      356.67 |   303.27   220.13   213.83      n/a      n/a   m=8
+19   20      645.19 |   556.19   397.77   393.70      n/a      n/a   m=8
+31   32     1396.95 |  1270.21   919.28   865.86      n/a      n/a   m=8
+[run 2]
+[pool] n=128 fingerprint=5e21c5bcca1dbfb9
+p=4503599627370323 (2^51.00) s=2  pool=128 supersingular j
+LAZY_OK=1 (LZ_K=1365)   addition chain=on   default RM_MW=4   v2(p^2-1)=3
+
+l    deg    base CZ |      m=2      m=4      m=8     m=16     m=32   fastest
+5    6        96.05 |    69.11    53.37    56.06      n/a      n/a   m=4
+7    8       147.25 |   111.57    83.56    85.22      n/a      n/a   m=4
+11   12      280.78 |   234.25   168.87   167.82      n/a      n/a   m=8
+13   14      355.70 |   298.36   216.87   213.69      n/a      n/a   m=8
+19   20      632.46 |   551.84   391.84   384.65      n/a      n/a   m=8
+31   32     1389.60 |  1247.52   892.89   854.00      n/a      n/a   m=8
+[run 3]
+[pool] n=128 fingerprint=5e21c5bcca1dbfb9
+p=4503599627370323 (2^51.00) s=2  pool=128 supersingular j
+LAZY_OK=1 (LZ_K=1365)   addition chain=on   default RM_MW=4   v2(p^2-1)=3
+
+l    deg    base CZ |      m=2      m=4      m=8     m=16     m=32   fastest
+5    6        95.25 |    68.14    52.33    55.36      n/a      n/a   m=4
+7    8       146.39 |   111.79    83.70    86.96      n/a      n/a   m=4
+11   12      277.40 |   229.39   167.23   163.46      n/a      n/a   m=8
+13   14      355.00 |   296.89   219.24   214.22      n/a      n/a   m=8
+19   20      626.46 |   549.09   391.66   383.14      n/a      n/a   m=8
+31   32     1371.29 |  1245.66   876.96   849.71      n/a      n/a   m=8
+
+--- bench_mw with CLAW_CHAIN=0, 3 runs ---
+(P2g has p+1 = 4*(2^50-43), so the addition-chain exponentiation gate
+ is closed anyway; these runs confirm the chain contributes nothing,
+ i.e. the P2g speedups are multi-way splitting alone.)
+[run 1]
+[pool] n=128 fingerprint=5e21c5bcca1dbfb9
+p=4503599627370323 (2^51.00) s=2  pool=128 supersingular j
+LAZY_OK=1 (LZ_K=1365)   addition chain=off (binary exp)   default RM_MW=4   v2(p^2-1)=3
+
+l    deg    base CZ |      m=2      m=4      m=8     m=16     m=32   fastest
+5    6        93.99 |    68.80    51.99    55.41      n/a      n/a   m=4
+7    8       146.50 |   112.59    83.21    84.76      n/a      n/a   m=4
+11   12      278.60 |   226.92   167.70   164.00      n/a      n/a   m=8
+13   14      354.46 |   299.41   217.44   212.01      n/a      n/a   m=8
+19   20      630.66 |   549.68   391.33   385.83      n/a      n/a   m=8
+31   32     1375.06 |  1249.99  1003.07   863.18      n/a      n/a   m=8
+[run 2]
+[pool] n=128 fingerprint=5e21c5bcca1dbfb9
+p=4503599627370323 (2^51.00) s=2  pool=128 supersingular j
+LAZY_OK=1 (LZ_K=1365)   addition chain=off (binary exp)   default RM_MW=4   v2(p^2-1)=3
+
+l    deg    base CZ |      m=2      m=4      m=8     m=16     m=32   fastest
+5    6       101.08 |    79.30    55.20    66.54      n/a      n/a   m=4
+7    8       173.45 |   119.39    88.76    90.50      n/a      n/a   m=4
+11   12      284.70 |   229.29   170.00   165.22      n/a      n/a   m=8
+13   14      356.71 |   296.69   216.95   212.20      n/a      n/a   m=8
+19   20      631.15 |   550.84   397.70   389.63      n/a      n/a   m=8
+31   32     1373.93 |  1251.10   884.73   860.58      n/a      n/a   m=8
+[run 3]
+[pool] n=128 fingerprint=5e21c5bcca1dbfb9
+p=4503599627370323 (2^51.00) s=2  pool=128 supersingular j
+LAZY_OK=1 (LZ_K=1365)   addition chain=off (binary exp)   default RM_MW=4   v2(p^2-1)=3
+
+l    deg    base CZ |      m=2      m=4      m=8     m=16     m=32   fastest
+5    6        95.89 |    68.06    52.29    55.15      n/a      n/a   m=4
+7    8       148.70 |   113.45    84.39    85.70      n/a      n/a   m=4
+11   12      279.17 |   231.03   167.68   164.97      n/a      n/a   m=8
+13   14      358.38 |   303.95   219.20   212.74      n/a      n/a   m=8
+19   20      629.11 |   553.45   391.03   401.54      n/a      n/a   m=4
+31   32     1401.09 |  1355.81   880.50   849.10      n/a      n/a   m=8
+
+--- gs: primitive operation costs and the gcd/squaring ratio, P2g ---
+(the gcd/squaring ratio is what sets the optimal m: each extra
+ character class costs one gcd, each exponent halving saves squarings)
+[lazy on, 3 runs]
+[run 1]
+p=4503599627370323 s=2   LAZY_OK=1 (LZ_K=1365)   CLAW_LAZY=(unset)
+
+l    deg     sqr (us)   mul (us)   gcd (us)   inv (us)      gcd/sqr
+5    6         0.1696     0.1725     2.5927     0.3189        15.28
+7    8         0.2502     0.2661     3.4280     0.3120        13.70
+11   12        0.4919     0.5469     5.1848     0.3102        10.54
+13   14        0.6491     0.7278     6.2153     0.3128         9.58
+19   20        1.2118     1.3605     9.4091     0.3081         7.76
+31   32        2.7762     3.4039    17.2672     0.3140         6.22
+[run 2]
+p=4503599627370323 s=2   LAZY_OK=1 (LZ_K=1365)   CLAW_LAZY=(unset)
+
+l    deg     sqr (us)   mul (us)   gcd (us)   inv (us)      gcd/sqr
+5    6         0.2168     0.1704     2.7190     0.3100        12.54
+7    8         0.2504     0.2646     3.4058     0.3120        13.60
+11   12        0.4926     0.5462     5.1874     0.3097        10.53
+13   14        0.6431     0.7239     6.1445     0.3120         9.55
+19   20        1.1827     1.3516     9.4028     0.3082         7.95
+31   32        2.7950     3.3239    17.1012     0.3118         6.12
+[run 3]
+p=4503599627370323 s=2   LAZY_OK=1 (LZ_K=1365)   CLAW_LAZY=(unset)
+
+l    deg     sqr (us)   mul (us)   gcd (us)   inv (us)      gcd/sqr
+5    6         0.1626     0.1672     2.5700     0.3078        15.80
+7    8         0.2493     0.2654     3.3831     0.3103        13.57
+11   12        0.4917     0.5446     5.1713     0.3098        10.52
+13   14        0.7171     0.7606     6.4754     0.3464         9.03
+19   20        1.3226     1.4466    11.2924     0.3261         8.54
+31   32        2.8514     3.2961    16.9560     0.3088         5.95
+[CLAW_LAZY=0, 3 runs]
+[run 1]
+p=4503599627370323 s=2   LAZY_OK=0 (LZ_K=1365)   CLAW_LAZY=0
+
+l    deg     sqr (us)   mul (us)   gcd (us)   inv (us)      gcd/sqr
+5    6         0.3196     0.4220     2.5426     0.3081         7.96
+7    8         0.5514     0.7417     3.3885     0.3093         6.15
+11   12        1.1816     1.6322     5.1673     0.3110         4.37
+13   14        1.5813     2.2330     6.1765     0.3128         3.91
+19   20        3.1622     4.4981     9.3645     0.3105         2.96
+31   32        8.8381    11.2072    16.9363     0.3102         1.92
+[run 2]
+p=4503599627370323 s=2   LAZY_OK=0 (LZ_K=1365)   CLAW_LAZY=0
+
+l    deg     sqr (us)   mul (us)   gcd (us)   inv (us)      gcd/sqr
+5    6         0.3214     0.4286     2.6091     0.3117         8.12
+7    8         0.5465     0.7358     3.3857     0.3096         6.20
+11   12        1.1797     1.6309     5.1614     0.3077         4.38
+13   14        1.5823     2.2466     6.1631     0.3084         3.90
+19   20        3.3570     4.5498     9.4661     0.3100         2.82
+31   32        7.9658    11.3248    17.0933     0.3086         2.15
+[run 3]
+p=4503599627370323 s=2   LAZY_OK=0 (LZ_K=1365)   CLAW_LAZY=0
+
+l    deg     sqr (us)   mul (us)   gcd (us)   inv (us)      gcd/sqr
+5    6         0.3360     0.4406     2.6368     0.3107         7.85
+7    8         0.5492     0.7378     3.3872     0.3095         6.17
+11   12        1.1760     1.6318     5.1634     0.3049         4.39
+13   14        1.5876     2.2534     6.1585     0.3102         3.88
+19   20        3.1776     4.4616     9.4086     0.3095         2.96
+31   32        7.8545    11.2013    16.9244     0.3092         2.15
+
+--- gs on P1 for reference (unchanged row, not re-tabulated) ---
+[run 1]
+p=5805421394657279 s=13   LAZY_OK=1 (LZ_K=226)   CLAW_LAZY=(unset)
+
+l    deg     sqr (us)   mul (us)   gcd (us)   inv (us)      gcd/sqr
+5    6         0.1605     0.1690     2.5820     0.3145        16.08
+7    8         0.2498     0.2639     3.4239     0.3147        13.71
+11   12        0.4926     0.5439     5.5139     0.3145        11.19
+13   14        1.4729     0.7194     6.2576     0.3163         4.25
+19   20        1.2183     1.4033     9.6619     0.3179         7.93
+31   32        2.7728     3.2752    17.2006     0.3143         6.20
+[run 2]
+p=5805421394657279 s=13   LAZY_OK=1 (LZ_K=226)   CLAW_LAZY=(unset)
+
+l    deg     sqr (us)   mul (us)   gcd (us)   inv (us)      gcd/sqr
+5    6         0.1605     0.1669     2.5908     0.3397        16.14
+7    8         0.3735     0.2887     4.5041     0.3381        12.06
+11   12        0.5999     0.7534     6.0146     0.3377        10.03
+13   14        0.6486     0.7278     6.2752     0.3243         9.67
+19   20        1.1878     1.3669     9.5276     0.3180         8.02
+31   32        2.8001     3.3408    17.2881     0.3157         6.17
+[run 3]
+p=5805421394657279 s=13   LAZY_OK=1 (LZ_K=226)   CLAW_LAZY=(unset)
+
+l    deg     sqr (us)   mul (us)   gcd (us)   inv (us)      gcd/sqr
+5    6         0.1642     0.1660     2.6029     0.3138        15.85
+7    8         0.2490     0.2639     3.4256     0.3198        13.76
+11   12        0.4897     0.5439     5.2380     0.3140        10.70
+13   14        0.6383     0.7168     6.1932     0.3130         9.70
+19   20        1.1840     1.3533     9.4618     0.3141         7.99
+31   32        2.7962     3.2892    17.1316     0.3137         6.13
+=== END micro_mw_P2g ===

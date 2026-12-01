@@ -1,0 +1,20 @@
+C4-3b  p=4503599627370551 s=7  B=7 X=958  N=40 instances (seeds 10007*i+5)
+  config 3b : CLAW_BINARY=1 CLAW_CLOSED=0 CLAW_FLAT=1 CLAW_LORDER=inc
+              CLAW_TORUS unset: yes   (binary splitting, our arithmetic, increasing order)
+  config b  : CLAW_FLAT=1
+              m=4, decreasing order, closed forms on
+  [lz] p=4503599627370551 s=7 LZ_K=511 LAZY_OK=1 (terms needed for dV=32: 67)
+  test_rootmont: RESULT: ALL OK   CH_CALLS=0 TOR_CALLS=0
+
+  ...10/40 done
+  ...20/40 done
+  ...30/40 done
+  ...40/40 done
+
+  3b binary inc (our arithmetic)   solved   0/40   total    48.434s   mean   1.2109s/instance
+  b  m=4+closed desc             solved   0/40   total     4.882s   mean   0.1221s/instance
+
+  algorithmic ratio 3b -> b : 9.9x  (same session, same instances)
+  solved-status disagreements 3b vs b: 0
+  all chains verify in Sage: True
+=== END binattack_P2 ===

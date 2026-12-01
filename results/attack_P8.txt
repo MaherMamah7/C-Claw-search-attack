@@ -1,0 +1,15 @@
+  [lz] p=281474976710563 s=2 LZ_K=21845 LAZY_OK=1 (terms needed for dV=32: 67)
+  test_rootmont: RESULT: ALL OK   CH_CALLS=0 TOR_CALLS=0
+C4  p=281474976710563 B=6 X=559  N=40 instances (seeds 10007*i+5)
+  ...10/40 done
+  ...20/40 done
+  ...30/40 done
+  ...40/40 done
+
+  a FLINT inc (original)   solved   2/40   total   108.023s   mean   2.7006s/instance
+  b m=4+closed desc        solved   2/40   total     1.252s   mean   0.0313s/instance
+
+  speedup (total) 86.3x    speedup (mean) 86.3x
+  solved-status disagreements: 0
+  all chains verify in Sage: True
+=== END attack_P8 ===

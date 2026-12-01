@@ -1,0 +1,28 @@
+  [lz] p=246290604621823 s=3 LZ_K=18724 LAZY_OK=1 (terms needed for dV=32: 67)
+  test_rootmont: RESULT: ALL OK   CH_CALLS=12 TOR_CALLS=1
+=== list builds  P7  p=246290604621823 s=3  (special)
+    start j = (197639558184962, 99123251906531)
+    min of 5 runs per cell; single run for FLINT at (31,1661)
+
+-- (B,X)=(19,503) --
+config              all runs (s)                                  min       |L|  rootfinds  TOR_CALLS fb_deep fb_cret  vs cfg1  ident
+1  FLINT inc         17.096  15.335  19.676  14.752  16.326    14.752     78992       9636          0       0       0     1.0x    yes
+2  FLINT desc         6.585   7.447   6.676   6.521   6.598     6.521     78992      30267          0       0       0     2.3x    yes
+3b binary inc         1.681   1.633   1.636   1.646   1.634     1.633     78992       9636          0       0       0     9.0x    yes
+3  m=4 inc            0.846   0.843   0.844   0.843   0.845     0.843     78992       9636          0       0       0    17.5x    yes
+4  m=4 desc           0.551   0.550   0.550   0.554   0.550     0.550     78992      30267          0       0       0    26.8x    yes
+5  torus desc         0.365   0.364   0.366   0.364   0.364     0.364     78992      30267      30267       0       0    40.5x    yes
+6  torus+cf desc      0.127   0.127   0.130   0.126   0.126     0.126     78992      30267       1112       0       0   116.9x    yes
+7  torus+cf inc       0.440   0.440   0.441   0.440   0.439     0.439     78992       9636       7152       0       0    33.6x    yes
+
+-- (B,X)=(31,1661) --
+config              all runs (s)                                  min       |L|  rootfinds  TOR_CALLS fb_deep fb_cret  vs cfg1  ident
+1  FLINT inc        172.864                                   172.864    726708      62560          0       0       0     1.0x    yes
+2  FLINT desc        61.467                                    61.467    726708     278520          0       0       0     2.8x    yes
+3b binary inc        18.609  19.526  18.988  18.807  18.856    18.609    726708      62560          0       0       0     9.3x    yes
+3  m=4 inc            9.749  12.542  10.176  10.198  10.238     9.749    726708      62560          0       0       0    17.7x    yes
+4  m=4 desc           5.160   5.216   5.631   5.774   5.280     5.160    726708     278520          0       0       0    33.5x    yes
+5  torus desc         3.346   3.364   3.397   4.209   4.557     3.346    726708     278520     278520       0       0    51.7x    yes
+6  torus+cf desc      1.217   1.180   1.174   1.148   1.322     1.148    726708     278520      10635       0       0   150.6x    yes
+7  torus+cf inc       5.180   5.158   5.129   5.316   5.465     5.129    726708      62560      52804       3       0    33.7x    yes
+=== END list5_P7 ===
